@@ -1,0 +1,14 @@
+/* ── Salto al contenido ─────────────────────────────────────────────── */
+
+.skip {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 99;
+    padding: 12px 18px;
+    background: var(--cyan);
+    color: var(--void);
+    font-family: var(--mono);
+    font-size: 12px;
+}
+.skip:focus { left: 0; }

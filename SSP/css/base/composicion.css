@@ -1,0 +1,44 @@
+/* ── Lienzo y páginas ───────────────────────────────────────────────── */
+
+/* Sin z-index propio: si creara contexto de apilamiento, el visor de fotos
+   quedaría atrapado debajo del rail. */
+.root {
+    position: relative;
+    padding: 0 var(--gut) 0 calc(var(--rail) + var(--gut));
+}
+
+/* Cada sección es su propio documento, así que hay exactamente una página
+   por archivo y siempre se ve. Antes esto se encendía y apagaba con
+   `:target`; ahora lo decide la URL de verdad. */
+.page {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(44px, 6vw, 84px) 0 clamp(60px, 8vw, 110px);
+}
+
+/* Entrada escalonada al abrir cada página */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* El turno lo marca la posición del hijo; la animación solo la reciben las
+   piezas de la lista, así que el visor de fotos (`.lb`) no entra. */
+.page > * { --turno: 0; }
+.page > :nth-child(2) { --turno: 1; }
+.page > :nth-child(3) { --turno: 2; }
+.page > :nth-child(4) { --turno: 3; }
+.page > :nth-child(n + 5) { --turno: 4; }
+
+.page > :where(.back, .head, .hero, .readout, .block, .timeline, .shots, .packs) {
+    animation: rise 0.55s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    animation-delay: calc(var(--turno) * 0.07s);
+}
+
+@media (max-width: 1080px) {
+    .root { padding: 0 var(--gut); }
+
+    /* Con la barra pegada arriba, el salto a la rejilla de fotos no debe
+       esconder su primera línea debajo de ella */
+    .shots { scroll-margin-top: 92px; }
+}

@@ -1,0 +1,90 @@
+/* ── Portada · hero ─────────────────────────────────────────────────── */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(24px, 4vw, 60px);
+}
+
+.hero-title {
+    margin: 20px 0 22px;
+    font-size: clamp(46px, 7.6vw, 94px);
+    font-weight: 700;
+    line-height: 0.93;
+    letter-spacing: -0.015em;
+    text-transform: uppercase;
+}
+
+.hero-title em {
+    font-style: normal;
+    color: var(--cyan);
+    text-shadow: 0 0 42px rgba(60, 230, 240, 0.45);
+}
+
+.hero-lead {
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.hero-art {
+    position: relative;
+    width: min(340px, 34vw);
+    aspect-ratio: 340 / 500;
+    display: grid;
+    place-items: center;
+}
+
+.hero-glow {
+    position: absolute;
+    width: 118%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(60, 230, 240, 0.22) 0%, rgba(60, 230, 240, 0.06) 42%, transparent 68%);
+    filter: blur(6px);
+}
+
+/* Marco romboidal: el eco de un item frame detrás de la skin */
+.hero-plate {
+    position: absolute;
+    width: 62%;
+    aspect-ratio: 1;
+    border: 1px solid rgba(60, 230, 240, 0.22);
+    transform: rotate(45deg);
+    box-shadow: inset 0 0 60px rgba(60, 230, 240, 0.07);
+}
+
+.hero-skin {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 53% 44%;
+    transform: scale(1.08);
+    filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.7));
+    animation: hover-idle 5s ease-in-out infinite;
+}
+
+@keyframes hover-idle {
+    0%, 100% { transform: scale(1.08) translateY(15px); }
+    50%      { transform: scale(1.08) translateY(-15px); }
+}
+
+/* ── Adaptación ─────────────────────────────────────────────────────── */
+
+@media (max-width: 860px) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { width: min(300px, 62vw); margin-top: 8px; justify-self: center; }
+}
+
+@media (max-width: 560px) {
+    .hero-title { font-size: clamp(38px, 12vw, 56px); }
+}

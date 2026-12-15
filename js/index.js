@@ -7,12 +7,8 @@ const counters = document.querySelectorAll('.stats strong[data-stat]');
 const stats = { ...FALLBACK_STATS };   // cifras vigentes, sin tope
 const seen = new Set();                // los que ya entraron en pantalla
 
-/* Formatea 77 -> "77", 1500 -> "1,5 mil", 2400000 -> "2,4 M" */
-const format = (n) => {
-    if (n >= 1e6) return (n / 1e6).toFixed(1).replace('.0', '').replace('.', ',') + ' M';
-    if (n >= 1e3) return (n / 1e3).toFixed(1).replace('.0', '').replace('.', ',') + ' mil';
-    return String(n);
-};
+/* Cifra exacta: 77 -> "77", 1009 -> "1009", 25300 -> "25.300" */
+const format = (n) => n.toLocaleString('es-ES');
 
 const countUp = (el, target) => {
     const from = Number(el.dataset.current) || 0;
